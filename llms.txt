@@ -1,11 +1,12 @@
 # 知语乐 ZHIYULE
 
-> ZHIYULE (知语乐) is a preschool Mandarin enrichment centre in Singapore for children aged 18 months to 6.5 years, run by Zhiyule Mandarin Space Pte. Ltd. (UEN 202647357C). Five progressive stages, PG to K2, build listening, speaking, reading and writing through music, stories, drama and multisensory play. The website is bilingual: English under /en/ and Simplified Chinese under /zh/.
+> ZHIYULE (知语乐) is a Mandarin enrichment centre in Singapore for children from 18 months to Primary 1, run by Zhiyule Mandarin Space Pte. Ltd. (UEN 202647357C). Six progressive stages, PG to P1, build listening, speaking, reading and writing through music, stories, drama and multisensory play. The website is bilingual: English under /en/ and Simplified Chinese under /zh/.
 
 Key facts:
 
-- Ages: 18 months to 6.5 years, in five stages: PG (ZHIYULE Seeds), N1 (Sprouts), N2 (Stems), K1 (Leaves), K2 (Blooms).
-- Lessons: PG 60 minutes; N1–K2 90 minutes. ZHIYULE is an enrichment centre, not a preschool or childcare centre.
+- Ages: 18 months to Primary 1, in six stages: PG (ZHIYULE Seeds), N1 (Sprouts), N2 (Stems), K1 (Leaves), K2 (Blooms), P1 (Rising).
+- Primary: P1 ZHIYULE Rising is the Jinru Heritage Immersion Programme for P1–P2 (children starting Primary 1 in 2027, born 2020). 2-hour lessons once or twice a week on weekday afternoons, starting mid-January 2027 (provisional). Dizigui drama, little reporter interviews, reading aloud and a character workshop build four roots: characters, speaking, reading and character. No school homework help or school spelling-list revision.
+- Lessons: PG 60 minutes; N1–K2 90 minutes; P1 2 hours. ZHIYULE is an enrichment centre, not a preschool or childcare centre.
 - Address: 50A Jalan Jurong Kechil, #02-50A, JK Building, Singapore 598578 (Level 2), near Beauty World MRT station (Downtown Line), Exit C.
 - Opening hours: Wednesday to Friday 09:00–18:30; Saturday and Sunday 08:30–18:00; closed Mondays and Tuesdays. The centre opened in December 2026. Term 1 starts 30 December 2026 or 6 January 2027.
 - Contact: WhatsApp or phone +65 8071 9508; email hello@zhiyule.com.sg.
@@ -18,7 +19,7 @@ Key facts:
 
 - [Home (English)](https://www.zhiyule.com.sg/en/): overview of ZHIYULE
 - [首页（中文）](https://www.zhiyule.com.sg/zh/): 知语乐简介
-- [Programmes](https://www.zhiyule.com.sg/en/programmes/): the five PG–K2 stages
+- [Programmes](https://www.zhiyule.com.sg/en/programmes/): the six PG–P1 stages
 - [Our approach](https://www.zhiyule.com.sg/en/approach/): the GROWTH approach and multisensory method
 - [FAQ](https://www.zhiyule.com.sg/en/faq/): ages, lesson length, writing, trials, location, opening days
 - [常见问题](https://www.zhiyule.com.sg/zh/faq/): 中文常见问题
@@ -33,6 +34,7 @@ Key facts:
 - [N2 · ZHIYULE Stems](https://www.zhiyule.com.sg/en/programmes/n2/): Chinese characters through touch
 - [K1 · ZHIYULE Leaves](https://www.zhiyule.com.sg/en/programmes/k1/): create a story and find the words to share it
 - [K2 · ZHIYULE Blooms](https://www.zhiyule.com.sg/en/programmes/k2/): bring stories to life and grow towards Primary 1
+- [P1 · ZHIYULE Rising](https://www.zhiyule.com.sg/en/programmes/p1/): Jinru Heritage Immersion Programme for P1–P2; roots first, then growth
 
 ## Social
 
