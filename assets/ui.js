@@ -201,6 +201,7 @@ initPage();
   if(u.pathname===location.pathname&&u.search===location.search){closeMenu();return}
   ev.preventDefault();navigate(u,true);
  });
+ let shownPath=location.pathname+location.search;
  async function navigate(u,push){
   // Comics pages run their own inline reader script, which a content swap would skip: load them in full.
   if(/\/comics\/?$/.test(u.pathname)){location.assign(u.href);return}
@@ -219,6 +220,7 @@ initPage();
    document.body.dataset.home=doc.body.dataset.home;
    const description=doc.querySelector('meta[name="description"]');if(description)document.querySelector('meta[name="description"]')?.setAttribute('content',description.content);
    if(push)history.pushState({},'',u.pathname+u.search+u.hash);
+   shownPath=u.pathname+u.search;
    initPage();await hydrateContent();if(controller.signal.aborted)return;
    document.dispatchEvent(new Event('zhiyule:navigate'));
    if(u.hash)document.getElementById(decodeURIComponent(u.hash.slice(1)))?.scrollIntoView();else window.scrollTo(0,0);
@@ -226,7 +228,10 @@ initPage();
   }catch(err){if(err.name!=='AbortError')location.assign(u.href)}
   finally{if(!controller.signal.aborted)document.querySelector('main')?.removeAttribute('aria-busy')}
  }
- window.addEventListener('popstate',()=>navigate(new URL(location.href),false));
+ window.addEventListener('popstate',()=>{const u=new URL(location.href);
+  // A hash-only change (e.g. an in-page jump link) stays on the same page: just scroll.
+  if(u.pathname+u.search===shownPath){if(u.hash)document.getElementById(decodeURIComponent(u.hash.slice(1)))?.scrollIntoView();return}
+  navigate(u,false)});
  document.addEventListener('close',ev=>{if(ev.target.id==='site-menu')document.querySelector('.menu-button')?.setAttribute('aria-expanded','false')},true);
 })();
 const contentText=v=>typeof v==='string'?v:(v?.[document.documentElement.lang.startsWith('zh')?'zh':'en']||'');
