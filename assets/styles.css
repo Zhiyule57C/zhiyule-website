@@ -417,3 +417,4 @@ select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(125,76,58,.12)
 #enquiry-form [name=question]{--fc:#8a64a8;--fg:#eee6f2}
 #enquiry-form :is(input:not([type=checkbox]),select,textarea):focus,#enquiry-form :is(input:not([type=checkbox]),select,textarea):focus-visible{outline:2.5px solid var(--fc);outline-offset:3px;border-color:var(--fc);box-shadow:0 0 0 6px var(--fg)}
 .consent a,.consent u{white-space:nowrap}
+p,h1,h2,h3,li,dd{text-wrap:pretty}
