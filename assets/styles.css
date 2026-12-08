@@ -404,3 +404,7 @@ z-w,z-c{white-space:nowrap}z-c.zc-free{white-space:normal}
 .nw{white-space:nowrap}
 iframe{max-width:100%}
 .contact-layout>*,.contact-map-column{min-width:0}
+select{-webkit-appearance:none;appearance:none;padding-right:54px;background:#fffdf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='14' fill='%23fde8dc'/%3E%3Cpath d='M9.5 12.2l4.5 4.4 4.5-4.4' fill='none' stroke='%237d4c3a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/28px 28px;cursor:pointer;text-overflow:ellipsis;transition:border-color .2s,box-shadow .2s}
+select::-ms-expand{display:none}
+select:hover{border-color:#b39b80}
+select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(125,76,58,.12)}
