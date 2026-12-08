@@ -408,3 +408,12 @@ select{-webkit-appearance:none;appearance:none;padding-right:54px;background:#ff
 select::-ms-expand{display:none}
 select:hover{border-color:#b39b80}
 select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(125,76,58,.12)}
+#enquiry-form input,#enquiry-form select,#enquiry-form textarea{--fc:#386b84;--fg:#dfeef5;transition:border-color .2s,box-shadow .2s}
+#enquiry-form [name=parent]{--fc:#c25a72;--fg:#f9dfdf}
+#enquiry-form [name=phone]{--fc:#d27a2c;--fg:#fbe4cc}
+#enquiry-form [name=age]{--fc:#b8901c;--fg:#f9efb9}
+#enquiry-form [name=programme]{--fc:#5d8a4f;--fg:#e2edda}
+#enquiry-form [name=experience]{--fc:#3d87a8;--fg:#dfeef5}
+#enquiry-form [name=question]{--fc:#8a64a8;--fg:#eee6f2}
+#enquiry-form :is(input:not([type=checkbox]),select,textarea):focus,#enquiry-form :is(input:not([type=checkbox]),select,textarea):focus-visible{outline:2.5px solid var(--fc);outline-offset:3px;border-color:var(--fc);box-shadow:0 0 0 6px var(--fg)}
+.consent a,.consent u{white-space:nowrap}
