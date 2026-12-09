@@ -89,16 +89,32 @@ if(form){
  const en=form.dataset.lang==='en',say=(zh,eng)=>en?eng:zh;
  const programme=new URLSearchParams(location.search).get('programme');
  if(['pg','n1','n2','k1','k2'].includes(programme))form.elements.programme.value=programme;
+ // Preferred days → morning/afternoon, per the 2027 timetable (a = morning, p = afternoon). No exact times shown.
+ const TT={pg:{thu:'a',fri:'a',sat:'ap',sun:'ap'},n1:{wed:'p',thu:'p',fri:'p',sat:'a',sun:'p'},n2:{wed:'p',fri:'p',sat:'p',sun:'p'},k1:{wed:'p',thu:'p',fri:'p',sat:'p',sun:'ap'},k2:{wed:'p',thu:'p',fri:'p',sat:'ap',sun:'ap'},all:{wed:'p',thu:'ap',fri:'ap',sat:'ap',sun:'ap'}};
+ const DAY={wed:say('周三','Wed'),thu:say('周四','Thu'),fri:say('周五','Fri'),sat:say('周六','Sat'),sun:say('周日','Sun')},PART={a:say('上午','Morning'),p:say('下午','Afternoon')};
+ const slotBox=form.querySelector('[data-slot-box]'),slotList=form.querySelector('[data-slots]');
+ const stage=()=>{const p=form.elements.programme?.value;if(p&&TT[p])return p;const i=form.elements.age?.selectedIndex||0;return [null,'pg','pg','n1','n2','k1','k2'][i]||'all'};
+ const picked=n=>[...form.querySelectorAll('input[name="'+n+'"]:checked')].map(i=>i.value);
+ function drawSlots(){
+  if(!slotBox)return;const st=stage(),keep=new Set(picked('part'));
+  form.querySelectorAll('input[name="day"]').forEach(i=>{const off=!TT[st][i.value];i.disabled=off;if(off)i.checked=false;i.closest('.chip').classList.toggle('off',off)});
+  const days=picked('day');slotBox.hidden=!days.length;slotList.textContent='';
+  const opt=st==='all'?null:form.elements.programme?.querySelector('option[value="'+st+'"]'),name=opt?' · '+opt.textContent.split(' · ').slice(0,2).join(' '):'';
+  days.forEach(d=>{const card=document.createElement('div');card.className='slot-day d-'+d;card.innerHTML='<h4><i></i>'+DAY[d]+name+'</h4><div class="chips">'+[...TT[st][d]].map(p=>{const v=d+'-'+p;return '<label class="chip"><input type="checkbox" name="part" value="'+v+'"'+(keep.has(v)?' checked':'')+'><span>'+PART[p]+'</span></label>'}).join('')+'</div>';slotList.appendChild(card)});
+ }
+ const preferred=()=>{const parts=picked('part');return picked('day').map(d=>{const ps=parts.filter(v=>v.startsWith(d+'-')).map(v=>PART[v.slice(-1)]);return ps.length?ps.map(p=>en?DAY[d]+' '+p.toLowerCase():DAY[d]+p).join(say('、',', ')):DAY[d]}).join(say('；','; '))};
+ form.addEventListener('change',e=>{if(['day','age','programme'].includes(e.target.name))drawSlots()});
+ drawSlots();
  form.addEventListener('submit',async event=>{
   event.preventDefault();if(!form.reportValidity())return;
   const data=new FormData(form),selected=form.elements.programme.selectedOptions[0].textContent;
-  const draft=[say('你好，我想了解知语乐 ZHIYULE 体验课。','Hello, I would like to enquire about a ZHIYULE trial.'),...(data.get('parent')?[say('家长称呼：','Parent name: ')+data.get('parent')]:[]),...(data.get('phone')?[say('联系电话：','Phone: ')+data.get('phone')]:[]),say('孩子年龄：','Child’s age: ')+data.get('age'),say('意向班级：','Programme: ')+selected,say('中文经验：','Mandarin exposure: ')+data.get('experience'),...(data.get('question')?[say('想了解：','My questions: ')+data.get('question')]:[]),say('请告知可预约日期、费用、陪同与取消安排，谢谢。','Please share available dates, fees, accompaniment and cancellation arrangements. Thank you.')].join('\n');
+  const draft=[say('你好，我想了解知语乐 ZHIYULE 体验课。','Hello, I would like to enquire about a ZHIYULE trial.'),...(data.get('parent')?[say('家长称呼：','Parent name: ')+data.get('parent')]:[]),...(data.get('phone')?[say('联系电话：','Phone: ')+data.get('phone')]:[]),say('孩子年龄：','Child’s age: ')+data.get('age'),say('意向班级：','Programme: ')+selected,say('中文经验：','Mandarin exposure: ')+data.get('experience'),...(preferred()?[say('意向上课时间：','Preferred time: ')+preferred()]:[]),...(data.get('question')?[say('想了解：','My questions: ')+data.get('question')]:[]),say('请告知可预约日期、费用、陪同与取消安排，谢谢。','Please share available dates, fees, accompaniment and cancellation arrangements. Thank you.')].join('\n');
   document.querySelector('#enquiry-draft').value=draft;document.querySelector('#draft-area').hidden=false;
   const status=document.querySelector('#form-status'),button=form.querySelector('[type="submit"]');
   status.textContent=say('正在提交……','Sending…');if(button)button.disabled=true;
   let sent=false;
   if(ENQUIRY_ENDPOINT&&!data.get('website')){
-   const body=new URLSearchParams({lang:en?'en':'zh',parent:data.get('parent')||'',phone:data.get('phone')||'',age:data.get('age')||'',programme:selected,experience:data.get('experience')||'',question:data.get('question')||'',page:location.pathname});
+   const body=new URLSearchParams({lang:en?'en':'zh',parent:data.get('parent')||'',phone:data.get('phone')||'',age:data.get('age')||'',programme:selected,experience:data.get('experience')||'',preferred:preferred(),question:data.get('question')||'',page:location.pathname});
    try{await fetch(ENQUIRY_ENDPOINT,{method:'POST',mode:'no-cors',body});sent=true;(window.dataLayer=window.dataLayer||[]).push({event:'enquiry_submit',enquiry_lang:en?'en':'zh'});if(typeof oaiq==='function')oaiq('measure','lead_created',{type:'customer_action'});if(typeof gtag==='function'){const p=(data.get('phone')||'').replace(/[^0-9+]/g,'');const e164=/^\+\d{8,15}$/.test(p)?p:/^65\d{8}$/.test(p)?'+'+p:/^[3689]\d{7}$/.test(p)?'+65'+p:'';if(e164)gtag('set','user_data',{phone_number:e164});gtag('event','conversion',{send_to:'AW-18575906021/xedZCL200LgdEOWp15lF'})}}catch{}
   }
   if(button)button.disabled=false;

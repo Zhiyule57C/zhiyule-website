@@ -418,3 +418,26 @@ select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(125,76,58,.12)
 #enquiry-form :is(input:not([type=checkbox]),select,textarea):focus,#enquiry-form :is(input:not([type=checkbox]),select,textarea):focus-visible{outline:2.5px solid var(--fc);outline-offset:3px;border-color:var(--fc);box-shadow:0 0 0 6px var(--fg)}
 .consent a,.consent u{white-space:nowrap}
 p,h1,h2,h3,li,dd{text-wrap:pretty}
+
+.pick{border:0;margin:0;padding:0;min-width:0}
+.pick legend{padding:0;margin-bottom:8px}
+.pick-hint{font-size:14px;margin:-2px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chip span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fffdf8;font-size:16px;line-height:1.4;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s,transform .15s}
+.chip span:hover{border-color:#b39b80;transform:translateY(-1px)}
+.chip input:checked+span{background:var(--c,#e2edda);border-color:var(--cc,#5d8a4f);box-shadow:inset 0 0 0 1px var(--cc,#5d8a4f);font-weight:600}
+.chip input:checked+span::before{content:"✓";font-weight:700;color:var(--cc,#5d8a4f)}
+.chip input:focus-visible+span{outline:2.5px solid var(--cc,#5d8a4f);outline-offset:3px}
+.chip.off span{opacity:.45;cursor:not-allowed;text-decoration:line-through;transform:none}
+.d-wed{--c:#f9dfdf;--cc:#c25a72}.d-thu{--c:#fbe4cc;--cc:#d27a2c}.d-fri{--c:#f9efb9;--cc:#b8901c}.d-sat{--c:#e2edda;--cc:#5d8a4f}.d-sun{--c:#dfeef5;--cc:#3d87a8}
+.slots{display:grid;gap:14px}
+.slot-day{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;animation:slotpop .25s ease}
+.slot-day h4{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.slot-day h4 i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
+.slot-day .chip input:checked+span{background:var(--c);border-color:var(--cc);box-shadow:inset 0 0 0 1px var(--cc)}
+.slot-day .chip input:checked+span::before{color:var(--cc)}
+.slot-empty{font-size:15px;margin:0}
+@keyframes slotpop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.form-grid .chip{display:inline-flex;flex-direction:row;gap:0}
