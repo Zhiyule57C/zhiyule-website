@@ -451,3 +451,7 @@ p,h1,h2,h3,li,dd{text-wrap:pretty}
 .walk-step figcaption{padding:12px 14px 16px;font-size:15px;line-height:1.6;color:var(--ink)}
 .walk-num{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;color:#a6534b;margin-bottom:2px}
 @media(max-width:900px){.walk-layout{grid-template-columns:1fr;gap:28px}.walk-intro{position:static}.walk-video{max-width:300px;margin-inline:auto}.walk-steps{grid-template-columns:repeat(2,1fr);gap:14px}.walk-step figcaption{font-size:14px;padding:10px 12px 14px}}
+
+.lb-done{opacity:.6}
+.lb-done .lb-date{color:#8a7b6e}
+.lb-ended{font-style:normal;font-weight:600;font-size:13px;margin-left:6px;padding:1px 9px;border-radius:100px;background:#eee;color:#888;letter-spacing:0}
