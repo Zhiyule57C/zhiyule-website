@@ -90,7 +90,7 @@ if(form){
  const programme=new URLSearchParams(location.search).get('programme');
  if(['pg','n1','n2','k1','k2'].includes(programme))form.elements.programme.value=programme;
  // Preferred days → morning/afternoon, per the 2027 timetable (a = morning, p = afternoon). No exact times shown.
- const TT={pg:{thu:'a',fri:'a',sat:'ap',sun:'ap'},n1:{wed:'p',thu:'p',fri:'p',sat:'a',sun:'p'},n2:{wed:'p',fri:'p',sat:'p',sun:'p'},k1:{wed:'p',thu:'p',fri:'p',sat:'p',sun:'ap'},k2:{wed:'p',thu:'p',fri:'p',sat:'ap',sun:'ap'},all:{wed:'p',thu:'ap',fri:'ap',sat:'ap',sun:'ap'}};
+ const TT={pg:{thu:'a',fri:'a',sat:'ap',sun:'ap'},n1:{wed:'p',thu:'p',fri:'p',sat:'a',sun:'p'},n2:{wed:'p',fri:'p',sat:'p',sun:'ap'},k1:{wed:'p',fri:'p',sat:'p',sun:'ap'},k2:{wed:'p',thu:'p',sat:'ap',sun:'ap'},all:{wed:'p',thu:'ap',fri:'ap',sat:'ap',sun:'ap'}};
  const DAY={wed:say('周三','Wed'),thu:say('周四','Thu'),fri:say('周五','Fri'),sat:say('周六','Sat'),sun:say('周日','Sun')},PART={a:say('上午','Morning'),p:say('下午','Afternoon')};
  const slotBox=form.querySelector('[data-slot-box]'),slotList=form.querySelector('[data-slots]');
  const stage=()=>{const p=form.elements.programme?.value;if(p&&TT[p])return p;const i=form.elements.age?.selectedIndex||0;return [null,'pg','pg','n1','n2','k1','k2'][i]||'all'};
