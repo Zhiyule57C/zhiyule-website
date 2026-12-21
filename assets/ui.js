@@ -33,7 +33,7 @@ window.addEventListener('resize',()=>requestAnimationFrame(fitClauses));
 const keepWords=(()=>{
  if(typeof Intl==='undefined'||!Intl.Segmenter)return()=>{};
  // Site terms the browser dictionary splits (class names, curriculum words).
- const TERMS='知语乐 千惠老师 阅芽班 萌籽班 抽枝班 枝展班 繁叶班 绽放班 萌籽 抽枝 枝展 繁叶 绽放 阅芽 小芽 立干 奥尔夫 律动 跟唱 感统 多感官 五阶段 幼升小 小一 学前 学段 适龄 个月 年龄段 试听 体验课 绘本 共读 素养 潜能 亲子 家校 到访 手部 触觉 质感 控笔 纸笔 构字 认字 认读 字卡 树苗 蓄力 宋锦 纹样 共创 每堂 班额 时段 时长 场次 在线 可选 复盘 唱响 敬请 小贴士 好评 寄语 手记 育儿 全人 六维 维度 因材施教 二选一 熟悉感 安全感 成就感 自驾 一键 预览 点击 链接 剪贴板 短片 短语 构建 主线 童谣 抓握 脚尖 乘风 听懂 持牌 师生 加载 重试 华文 华语 记下 小学华文衔接'.split(' ').sort((a,b)=>b.length-a.length);
+ const TERMS='知语乐 唐老师 阅芽班 萌籽班 抽枝班 枝展班 繁叶班 绽放班 萌籽 抽枝 枝展 繁叶 绽放 阅芽 小芽 立干 奥尔夫 律动 跟唱 感统 多感官 五阶段 幼升小 小一 学前 学段 适龄 个月 年龄段 试听 体验课 绘本 共读 素养 潜能 亲子 家校 到访 手部 触觉 质感 控笔 纸笔 构字 认字 认读 字卡 树苗 蓄力 宋锦 纹样 共创 每堂 班额 时段 时长 场次 在线 可选 复盘 唱响 敬请 小贴士 好评 寄语 手记 育儿 全人 六维 维度 因材施教 二选一 熟悉感 安全感 成就感 自驾 一键 预览 点击 链接 剪贴板 短片 短语 构建 主线 童谣 抓握 脚尖 乘风 听懂 持牌 师生 加载 重试 华文 华语 记下 小学华文衔接'.split(' ').sort((a,b)=>b.length-a.length);
  const seg=new Intl.Segmenter('zh',{granularity:'word'}),termRe=new RegExp('('+TERMS.join('|')+')'),han=/^[㐀-鿿豈-﫿]{2,8}$/;
  const skip='script,style,textarea,select,option,[contenteditable],z-w';
  // Particles such as 的 stay with the word before them so a line never starts with one.
