@@ -35,10 +35,11 @@ const keepWords=(()=>{
  // Site terms the browser dictionary splits (class names, curriculum words).
  const TERMS='知语乐 唐老师 阅芽班 萌籽班 抽枝班 枝展班 繁叶班 绽放班 萌籽 抽枝 枝展 繁叶 绽放 阅芽 小芽 立干 奥尔夫 律动 跟唱 感统 多感官 五阶段 幼升小 小一 学前 学段 适龄 个月 年龄段 试听 体验课 绘本 共读 素养 潜能 亲子 家校 到访 手部 触觉 质感 控笔 纸笔 构字 认字 认读 字卡 树苗 蓄力 宋锦 纹样 共创 每堂 班额 时段 时长 场次 在线 可选 复盘 唱响 敬请 小贴士 好评 寄语 手记 育儿 全人 六维 维度 因材施教 二选一 熟悉感 安全感 成就感 自驾 一键 预览 点击 链接 剪贴板 短片 短语 构建 主线 童谣 抓握 脚尖 乘风 听懂 持牌 师生 加载 重试 华文 华语 记下 小学华文衔接'.split(' ').sort((a,b)=>b.length-a.length);
  const seg=new Intl.Segmenter('zh',{granularity:'word'}),termRe=new RegExp('('+TERMS.join('|')+')'),han=/^[㐀-鿿豈-﫿]{2,8}$/;
- const skip='script,style,textarea,select,option,[contenteditable],z-w';
+ const skip='script,style,textarea,select,option,[contenteditable],.spring-bar,z-w';
  // Particles such as 的 stay with the word before them so a line never starts with one.
  const words=t=>t.split(termRe).flatMap((part,i)=>i%2?[part]:[...seg.segment(part)].map(x=>x.segment)).reduce((out,w)=>{
   if(/^[的了着地得们吗呢吧中里]$/.test(w)&&/[\u3400-\u9fff]$/.test(out.at(-1)||''))out[out.length-1]+=w;else out.push(w);return out},[]);
+ window.ZYLWords=t=>words(t).map(w=>[w,han.test(w)]);
  let observer;
  function run(){
   if(!document.documentElement.lang.startsWith('zh'))return;
@@ -77,7 +78,44 @@ const keepWords=(()=>{
  return schedule;
 })();
 keepWords();
+// CNY 2027: the New Year fair on the home page. Hides itself after 21 Feb 2027 (Yuanxiao is 20 Feb).
+const CNY_OVER=new Date()>=new Date(2027,1,22)&&!location.search.includes('cny=1');
+if(CNY_OVER)document.documentElement.classList.add('cny-over');
+let fairScript;
+function initFair(){
+ initNavShelf();
+ const slot=document.querySelector('#fair');if(!slot||CNY_OVER)return;
+ const mount=()=>{const now=document.querySelector('#fair');if(now)window.ZYLFair?.mount(now,document.documentElement.lang.startsWith('zh')?'zh':'en')};
+ if(window.ZYLFair){mount();return}
+ if(!fairScript){fairScript=document.createElement('script');fairScript.src='/assets/cny/fair.js?v=20261230a';
+  fairScript.onerror=()=>{fairScript.remove();fairScript=null;const s=document.querySelector('#fair');if(s)s.hidden=true};document.head.append(fairScript)}
+ fairScript.addEventListener('load',mount,{once:true});
+}
+// Home page menu row: arrows show that there is more to scroll to.
+let navWatch;
+function initNavShelf(){
+ navWatch?.disconnect();
+ const nav=document.querySelector('.header .nav');if(!nav||document.body.dataset.home!=='true'||nav.closest('.nav-shelf'))return;
+ const say=(zh,en)=>document.documentElement.lang.startsWith('zh')?zh:en,shelf=document.createElement('div');
+ shelf.className='nav-shelf';nav.replaceWith(shelf);shelf.append(nav);
+ const arrow=d=>{const a=document.createElement('button');a.type='button';a.className=d>0?'forward':'rewind';a.hidden=true;
+  a.setAttribute('aria-label',d>0?say('更多栏目','More pages'):say('前面的栏目','Previous pages'));a.textContent=d>0?'›':'‹';a.onclick=()=>move(d);shelf.append(a);return a};
+ const prev=arrow(-1),next=arrow(1);
+ function move(d){
+  const items=[...nav.children],box=nav.getBoundingClientRect(),inset=innerWidth<=680?23:0,extent=nav.clientWidth-inset*2,x0=nav.scrollLeft;
+  const lefts=items.map(el=>el.getBoundingClientRect().left-box.left-inset+x0),edge=lefts.findIndex((a,i)=>a+items[i].offsetWidth>x0+extent+2);
+  const target=d>0?(lefts[edge]??nav.scrollWidth):[...lefts].reverse().find(a=>a<x0-extent+12)??0;
+  nav.scrollTo({left:target,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ nav.addEventListener('focusin',e=>{const el=e.target;if(!el.matches('.nav-pill:focus-visible'))return;
+  const b=el.getBoundingClientRect(),r=nav.getBoundingClientRect();if(b.left<r.left+22||b.right>r.right-22)nav.scrollLeft+=(b.left+b.right-r.left-r.right)/2});
+ const state=()=>{prev.hidden=nav.scrollLeft<=4;next.hidden=nav.scrollWidth-nav.clientWidth-nav.scrollLeft<4};
+ nav.addEventListener('scroll',state,{passive:true});
+ if(window.ResizeObserver){navWatch=new ResizeObserver(state);navWatch.observe(nav)}
+ requestAnimationFrame(state);document.fonts.ready.then(state);
+}
 function initPage(){
+ initFair();
  requestAnimationFrame(fitHeadings);
  const nav=document.querySelector('.header .nav'),active=nav?.querySelector('[aria-current="page"]');
  if(nav&&active)requestAnimationFrame(()=>{const n=nav.getBoundingClientRect(),a=active.getBoundingClientRect();nav.scrollLeft+=a.left-n.left-(nav.clientWidth-a.width)/2});
@@ -229,6 +267,8 @@ initPage();
    const doc=new DOMParser().parseFromString(await r.text(),'text/html');
    if(!doc.querySelector('main')||controller.signal.aborted)return;
    closeMenu();
+   // The New Year bar belongs to the home page only.
+   document.querySelector('.spring-bar')?.remove();{const bar=doc.querySelector('.spring-bar');if(bar)document.querySelector('.topline')?.before(bar)}
    for(const selector of ['header.header','main','footer.footer','.topline']){
     const old=document.querySelector(selector),next=doc.querySelector(selector);if(old&&next)old.replaceWith(next);
    }
@@ -332,7 +372,7 @@ hydrateContent();
 })();
 
 /* Ad measurement: tell Google Tag Manager when a visitor opens WhatsApp. */
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me/"],a[href*="api.whatsapp.com"]');if(a){(window.dataLayer=window.dataLayer||[]).push({event:'whatsapp_click',link_url:a.href.split('?')[0]});if(typeof oaiq==='function')oaiq('measure','custom',{type:'custom'},{custom_event_name:'whatsapp_click'});if(typeof gtag==='function')gtag('event','conversion',{send_to:'AW-18575906021/xWmyCMC00LgdEOWp15lF',transport_type:'beacon'})}},true);
+document.addEventListener('click',e=>{const from=e.composedPath?.()[0]||e.target,a=from.closest&&from.closest('a[href*="wa.me/"],a[href*="api.whatsapp.com"]');if(a){(window.dataLayer=window.dataLayer||[]).push({event:'whatsapp_click',link_url:a.href.split('?')[0]});if(typeof oaiq==='function')oaiq('measure','custom',{type:'custom'},{custom_event_name:'whatsapp_click'});if(typeof gtag==='function')gtag('event','conversion',{send_to:'AW-18575906021/xWmyCMC00LgdEOWp15lF',transport_type:'beacon'})}},true);
 /* Event listings: grey out talks once they have ended, and hide the talk card when all are over. */
 (()=>{const now=Date.now();document.querySelectorAll('.ev-talk[data-until]').forEach(el=>{if(Date.parse(el.dataset.until)<now){el.classList.add('is-past');const tag=el.querySelector('.ev-past');if(tag)tag.hidden=false}});document.querySelectorAll('.ev-talks').forEach(card=>{const talks=card.querySelectorAll('.ev-talk');if(talks.length&&card.querySelectorAll('.ev-talk.is-past').length===talks.length)card.hidden=true})})();
 
