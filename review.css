@@ -55,3 +55,6 @@ html:has(#site-menu[open]),html:has(#fair[data-overlay]){overflow:hidden;overscr
 body[data-home="true"] .xm-ribbon,body[data-home="true"] .xm-snow{display:none!important}
 html:not(.cny-over) body[data-home="true"] .music-hint{display:none!important}
 html.cny-over .spring-bar,html.cny-over #fair,html.cny-over [data-fair-link]{display:none!important}
+/* Bar decorations sit flush with the window edge, so their shapes are never cut mid-way. */
+.spring-bar .newyearEnd{left:0}.spring-bar .newyearEnd:last-child{right:0}
+.topline .age-title{display:inline-block;text-align:center;text-wrap:balance}
